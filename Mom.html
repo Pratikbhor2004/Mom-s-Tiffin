@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOM’s Tiffin – Fresh Home‑Style Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #fff9f4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --brand: #ef4444;
+      --brand2:#f97316;
+      --card:#ffffff;
+      --ring: rgba(239,68,68,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text); background:var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    .btn{display:inline-block; background:linear-gradient(135deg,var(--brand),var(--brand2)); color:white; padding:12px 18px; border-radius:12px; font-weight:700; box-shadow:0 10px 24px rgba(239,68,68,.25); border:0; cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .btn-outline{background:transparent; color:var(--brand); border:2px solid var(--brand); box-shadow:none}
+
+    /* Navbar */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px); background:rgba(255,249,244,.7); border-bottom:1px solid rgba(0,0,0,.05)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800}
+    .logo-badge{width:36px;height:36px; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand2)); display:grid;place-items:center; color:#fff; box-shadow:0 8px 18px rgba(249,115,22,.25)}
+    .nav-links{display:flex; gap:18px; align-items:center}
+    .nav-links a{font-weight:600; color:#0f172a}
+
+    /* Hero */
+    .hero{padding:48px 0 28px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center}
+    .hero h1{font-size:42px; line-height:1.1; margin:0 0 12px}
+    .hero p{color:var(--muted); margin:0 0 16px}
+    .hero-card{background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:18px; padding:16px; box-shadow:0 22px 48px rgba(239,68,68,.08)}
+    .pill{display:inline-block; background:#fff1f2; color:#be123c; padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px;}
+
+    /* Sections */
+    section{padding:30px 0}
+    h2{margin:0 0 14px; font-size:28px}
+    .sub{color:var(--muted)}
+
+    /* Menu */
+    .menu-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .card{background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:16px; overflow:hidden; box-shadow:0 10px 26px rgba(2,6,23,.06)}
+    .card img{width:100%; height:150px; object-fit:cover}
+    .card-body{padding:12px}
+    .card-title{display:flex; justify-content:space-between; align-items:center; font-weight:700}
+    .price{color:#16a34a}
+    .qty-row{display:flex; gap:8px; align-items:center; margin-top:8px}
+    .qty-row input{width:64px; padding:8px; border-radius:10px; border:1px solid rgba(2,6,23,.12)}
+    .add-btn{margin-left:auto}
+
+    /* Plans */
+    .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .plan{background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:16px}
+    .plan h3{margin:0 0 8px}
+    .plan ul{margin:0; padding-left:18px; color:var(--muted)}
+    .plan .price-lg{font-size:28px; font-weight:800; margin:10px 0}
+
+    /* Order form */
+    .order{display:grid; grid-template-columns:1.2fr .8fr; gap:16px}
+    .form{background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:16px}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .field{display:grid; gap:6px}
+    label{font-weight:600}
+    input, select, textarea{padding:10px 12px; border-radius:10px; border:1px solid rgba(2,6,23,.12); font-family:inherit}
+    textarea{min-height:86px; resize:vertical}
+    .summary{background:#fef2f2; border:1px solid var(--ring); border-radius:16px; padding:16px}
+    .summary h3{margin:0 0 8px}
+    .summary-row{display:flex; justify-content:space-between; margin:6px 0}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{padding:22px 0; border-top:1px solid rgba(2,6,23,.08); color:var(--muted); text-align:center}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid, .order{grid-template-columns:1fr}
+      .menu-grid, .plans{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 580px){
+      .menu-grid, .plans{grid-template-columns:1fr}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <div class="logo-badge">🍱</div>
+        <span>MOM’s Tiffin</span>
+      </a>
+      <div class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#plans">Plans</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Home‑style • Fresh • Hygienic</span>
+        <h1>Daily tiffins delivered <br/>with a mom’s touch</h1>
+        <p>Order nutritious, homely meals for office, college, or home. Multiple users in a family or team can place orders with synchronized delivery and distribution preferences.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a href="#menu" class="btn">Explore Menu</a>
+          <a href="#order" class="btn btn-outline">Quick Order</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px">Today’s Special</h3>
+        <ul class="sub" style="margin:0; padding-left:18px">
+          <li>Veg Thali: 2 sabzi, dal, 4 rotis, rice, salad</li>
+          <li>Protein Bowl: Paneer tikka + millet salad</li>
+          <li>Low‑oil option available</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <section class="container" id="menu">
+    <h2>Menu</h2>
+    <p class="sub">Select items and quantities. (Frontend‑only demo; totals are estimated.)</p>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="container" id="plans">
+    <h2>Weekly / Monthly Plans</h2>
+    <p class="sub">Save more with subscriptions. Pause anytime.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Weekly Lite</h3>
+        <div class="price-lg">₹599</div>
+        <ul>
+          <li>5 meals • Veg</li>
+          <li>Calorie‑smart</li>
+          <li>1 skip day</li>
+        </ul>
+        <br>
+        <a href="#order" class="btn">Choose Plan</a>
+      </div>
+      <div class="plan" style="border-width:2px; border-color:#fb923c">
+        <h3>Monthly Classic</h3>
+        <div class="price-lg">₹2299</div>
+        <ul>
+          <li>22 meals • Veg/Non‑veg</li>
+          <li>2 special meals</li>
+          <li>3 skip days</li>
+        </ul>
+        <br>
+        <a href="#order" class="btn">Choose Plan</a>
+      </div>
+      <div class="plan">
+        <h3>Family Pack</h3>
+        <div class="price-lg">₹3999</div>
+        <ul>
+          <li>40 meals • Mixed</li>
+          <li>Distribute to multiple members</li>
+          <li>Priority delivery</li>
+        </ul>
+        <br>
+        <a href="#order" class="btn">Choose Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order -->
+  <section class="container" id="order">
+    <h2>Quick Order</h2>
+    <p class="sub">Fill your details and submit. (Demo form – no backend; connect to WordPress/Google Forms later.)</p>
+    <div class="order">
+      <form class="form" id="orderForm" onsubmit="event.preventDefault(); fakeSubmit();">
+        <div class="grid2">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" required placeholder="e.g., Pratik Bhor" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" required placeholder="e.g., 98765 43210" />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="address">Delivery Address</label>
+            <input id="address" required placeholder="Flat / Street / Area" />
+          </div>
+          <div class="field">
+            <label for="time">Preferred Time</label>
+            <select id="time">
+              <option>Lunch (12:30–2:00)</option>
+              <option>Dinner (7:30–9:00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notes (allergies, spice level, member distribution)</label>
+          <textarea id="notes" placeholder="E.g., less oil, no peanuts, 2 tiffins for Rahul, 1 for Asha"></textarea>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+          <button class="btn" type="submit">Place Demo Order</button>
+          <span id="formMsg" class="muted"></span>
+        </div>
+      </form>
+      <div class="summary">
+        <h3>Order Summary</h3>
+        <div id="summaryList" class="muted">No items selected.</div>
+        <hr style="border:none; border-top:1px dashed #fecaca; margin:12px 0"/>
+        <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+        <div class="summary-row"><span>Delivery</span><span class="muted">₹20</span></div>
+        <div class="summary-row"><span><strong>Total</strong></span><strong id="total">₹20</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="container" id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Have questions? We’re happy to help.</p>
+    <div class="card" style="padding:16px">
+      <div style="display:flex; gap:16px; flex-wrap:wrap">
+        <div>📞 <strong>+91 90000 00000</strong></div>
+        <div>✉️ hello@momstiffin.example</div>
+        <div>📍 Pune, MH</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> MOM’s Tiffin • Frontend‑only demo • Ready to plug into WordPress</div>
+  </footer>
+
+  <script>
+    // Demo menu data (can be sourced from WordPress later)
+    const MENU = [
+      { id: 'veg-thali', name: 'Veg Thali', price: 120, img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'nonveg-thali', name: 'Chicken Thali', price: 150, img: 'https://images.unsplash.com/photo-1604908812384-cff3a6bdc869?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'paneer-bowl', name: 'Paneer Protein Bowl', price: 140, img: 'https://images.unsplash.com/photo-1623065429902-5b4b0f6d277c?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'roti-sabzi', name: 'Roti + Sabzi', price: 90, img: 'https://images.unsplash.com/photo-1604908554072-05245b0913e8?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'dal-khichdi', name: 'Dal Khichdi', price: 100, img: 'https://images.unsplash.com/photo-1642908317185-1a43eabf3c7b?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'salad-bowl', name: 'Seasonal Salad', price: 80, img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1200&auto=format&fit=crop' },
+    ];
+
+    const menuGrid = document.getElementById('menuGrid');
+    const summaryList = document.getElementById('summaryList');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalEl = document.getElementById('total');
+    const formMsg = document.getElementById('formMsg');
+
+    const DELIVERY = 20;
+
+    // Render menu cards
+    MENU.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" loading="lazy"/>
+        <div class="card-body">
+          <div class="card-title">
+            <span>${item.name}</span>
+            <span class="price">₹${item.price}</span>
+          </div>
+          <div class="qty-row">
+            <label for="q-${item.id}" class="muted">Qty</label>
+            <input id="q-${item.id}" type="number" min="0" value="0" />
+            <button class="btn add-btn" data-id="${item.id}">Add</button>
+          </div>
+        </div>`;
+      menuGrid.appendChild(card);
+    });
+
+    // Cart state
+    const cart = new Map(); // id -> qty
+
+    function addToCart(id, qty){
+      if(!qty || qty <= 0) return;
+      const current = cart.get(id) || 0;
+      cart.set(id, current + qty);
+      updateSummary();
+    }
+
+    function updateSummary(){
+      if(cart.size === 0){
+        summaryList.textContent = 'No items selected.';
+        subtotalEl.textContent = '₹0';
+        totalEl.textContent = `₹${DELIVERY}`;
+        return;
+      }
+      let html = '<ul style="margin:0; padding-left:18px">';
+      let subtotal = 0;
+      for(const [id, qty] of cart){
+        const item = MENU.find(x => x.id === id);
+        const line = item.price * qty;
+        subtotal += line;
+        html += `<li>${item.name} × ${qty} <span class="muted">(₹${line})</span></li>`;
+      }
+      html += '</ul>';
+      summaryList.innerHTML = html;
+      subtotalEl.textContent = `₹${subtotal}`;
+      totalEl.textContent = `₹${subtotal + DELIVERY}`;
+    }
+
+    // Handle Add buttons
+    menuGrid.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-id]');
+      if(!btn) return;
+      const id = btn.getAttribute('data-id');
+      const qtyInput = document.getElementById(`q-${id}`);
+      const qty = parseInt(qtyInput.value, 10) || 0;
+      addToCart(id, qty);
+      qtyInput.value = 0;
+      btn.textContent = 'Added!';
+      setTimeout(()=> btn.textContent = 'Add', 700);
+    });
+
+    // Fake submit
+    function fakeSubmit(){
+      const name = document.getElementById('name').value.trim();
+      if(cart.size === 0){
+        formMsg.textContent = 'Please add at least one item from the Menu above.';
+        return;
+      }
+      formMsg.textContent = `Thank you, ${name || 'Guest'}! This is a demo. Integrate with WordPress form handler or Google Sheet to capture orders.`;
+      formMsg.style.color = '#16a34a';
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
